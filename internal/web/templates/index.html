@@ -1,0 +1,37 @@
+{{define "content"}}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Library</p>
+    <h1>{{.CurrentFilter}}</h1>
+    {{if .SceneCount}}<p class="subhead">{{.SceneCount}} scene{{if ne .SceneCount 1}}s{{end}}</p>{{end}}
+  </div>
+</section>
+
+{{if .Scenes}}
+<div class="scene-grid">
+  {{range .Scenes}}
+  <article class="scene-card">
+    <a class="scene-thumb" href="/scene/{{.ID}}" aria-label="{{.Title}}">
+      <img src="{{.ThumbURL}}" alt="{{.Title}} thumbnail" loading="lazy" decoding="async">
+      <span class="badge badge-type">{{.TypeLabel}}</span>
+      {{if .ProjectionLabel}}<span class="badge badge-proj">{{.ProjectionLabel}}</span>{{end}}
+      {{if .DurationLabel}}<span class="badge badge-duration">{{.DurationLabel}}</span>{{end}}
+    </a>
+    {{if .Interactive}}{{if .HeatmapURL}}
+    <img class="card-heatmap" src="{{.HeatmapURL}}" alt="Interactive heatmap for {{.Title}}" loading="lazy">
+    {{end}}{{end}}
+    <div class="scene-card-body">
+      <h2 class="scene-title"><a href="/scene/{{.ID}}">{{.Title}}</a></h2>
+      {{if .PerformerText}}<p class="scene-meta">{{.PerformerText}}</p>{{end}}
+    </div>
+  </article>
+  {{end}}
+</div>
+{{else}}
+<div class="empty-state">
+  <div class="empty-icon" aria-hidden="true">◈</div>
+  <p>{{.EmptyMessage}}</p>
+  {{if .ShowNav}}<a class="button button-ghost" href="/config">Open Config</a>{{end}}
+</div>
+{{end}}
+{{end}}

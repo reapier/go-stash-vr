@@ -1,0 +1,56 @@
+{{define "content"}}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Settings</p>
+    <h1>Configuration</h1>
+    <p class="subhead">Changes save immediately to Stash's <code>vr-companion-config</code> studio.</p>
+  </div>
+</section>
+
+{{if .Saved}}<div class="notice notice-ok" role="status">Saved.</div>{{end}}
+{{if .Error}}<div class="notice notice-err" role="alert">{{.Error}}</div>{{end}}
+
+<section class="panel">
+  <h2>Scene titles</h2>
+  <form method="post" action="/config" class="form-row">
+    <input type="hidden" name="action" value="title_as_filename">
+    <label class="checkbox-label">
+      <input type="checkbox" name="title_as_filename" value="true" {{if .TitleAsFilename}}checked{{end}}>
+      Use filename as scene title
+    </label>
+    <button class="button" type="submit">Save</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Filters</h2>
+  <div class="filter-list">
+    {{range .Filters}}
+    <div class="filter-row{{if not .Enabled}} is-disabled{{end}}">
+      <div class="filter-main">
+        <span class="filter-name">{{.Name}}</span>
+        <span class="filter-type">{{.TypeLabel}}</span>
+        <span class="status-pill{{if .Enabled}} status-on{{end}}">{{if .Enabled}}Enabled{{else}}Disabled{{end}}</span>
+      </div>
+      <div class="filter-actions">
+        <form method="post" action="/config">
+          <input type="hidden" name="action" value="toggle">
+          <input type="hidden" name="filter" value="{{.Name}}">
+          <button class="button button-sm" type="submit">{{.ToggleLabel}}</button>
+        </form>
+        <form method="post" action="/config">
+          <input type="hidden" name="action" value="up">
+          <input type="hidden" name="filter" value="{{.Name}}">
+          <button class="button button-sm button-ghost" type="submit" {{if not .CanUp}}disabled{{end}} aria-label="Move {{.Name}} up">↑</button>
+        </form>
+        <form method="post" action="/config">
+          <input type="hidden" name="action" value="down">
+          <input type="hidden" name="filter" value="{{.Name}}">
+          <button class="button button-sm button-ghost" type="submit" {{if not .CanDown}}disabled{{end}} aria-label="Move {{.Name}} down">↓</button>
+        </form>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,65 @@
+{{define "content"}}
+<a class="back-link" href="/">← Back to library</a>
+<article class="detail">
+  <div class="detail-media">
+    <img class="detail-image" src="{{.Scene.ImageURL}}" alt="{{.Scene.Title}}">
+    {{if .Scene.Interactive}}
+    <img class="detail-heatmap" src="{{.Scene.HeatmapURL}}" alt="Interactive heatmap">
+    {{end}}
+  </div>
+  <div class="detail-info">
+    <p class="eyebrow">{{.Scene.TypeLabel}}{{if .Scene.ProjectionLabel}} · {{.Scene.ProjectionLabel}}{{end}}</p>
+    <h1>{{.Scene.Title}}</h1>
+    <div class="badge-row">
+      {{if .Scene.DurationLabel}}<span class="badge">{{.Scene.DurationLabel}}</span>{{end}}
+      {{if .Scene.ResolutionLabel}}<span class="badge">{{.Scene.ResolutionLabel}}</span>{{end}}
+      {{if .Scene.SizeLabel}}<span class="badge">{{.Scene.SizeLabel}}</span>{{end}}
+      {{if .Scene.StereoLabel}}<span class="badge">{{.Scene.StereoLabel}}</span>{{end}}
+      {{if .Scene.RatingLabel}}<span class="badge badge-rating">{{.Scene.RatingLabel}}</span>{{end}}
+    </div>
+
+    {{if .Scene.Performers}}
+    <div class="meta-block">
+      <h2>Performers</h2>
+      <div class="chip-row">
+        {{range .Scene.Performers}}<a class="chip" href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a>{{end}}
+      </div>
+    </div>
+    {{end}}
+
+    {{if .Scene.Studio}}
+    <div class="meta-block">
+      <h2>Studio</h2>
+      <div class="chip-row">
+        <a class="chip" href="{{.Scene.Studio.URL}}" target="_blank" rel="noopener">{{.Scene.Studio.Name}}</a>
+      </div>
+    </div>
+    {{end}}
+
+    {{if .Scene.Tags}}
+    <div class="meta-block">
+      <h2>Tags</h2>
+      <div class="chip-row">
+        {{range .Scene.Tags}}<a class="chip" href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a>{{end}}
+      </div>
+    </div>
+    {{end}}
+
+    {{if .Scene.Description}}
+    <div class="meta-block">
+      <h2>Description</h2>
+      <p class="description">{{.Scene.Description}}</p>
+    </div>
+    {{end}}
+
+    {{if .Scene.Markers}}
+    <div class="meta-block">
+      <h2>Markers</h2>
+      <ul class="markers">
+        {{range .Scene.Markers}}<li><time>{{.TimeLabel}}</time><span>{{.Title}}</span></li>{{end}}
+      </ul>
+    </div>
+    {{end}}
+  </div>
+</article>
+{{end}}
